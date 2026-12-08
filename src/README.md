@@ -1,50 +1,124 @@
-# Mergington High School Activities API
+# Mergington High School — actividades extracurriculares
 
-A super simple FastAPI application that allows students to view and sign up for extracurricular activities.
+Aplicación web sencilla para consultar las actividades extracurriculares de
+Mergington High School y registrar alumnos. El backend usa **FastAPI** y la
+interfaz está construida con HTML, CSS y JavaScript.
 
-## Features
+## Funcionalidades
 
-- View all available extracurricular activities
-- Sign up for activities
+- Consultar las actividades, sus horarios, capacidad y alumnos inscritos.
+- Inscribir un correo electrónico en una actividad.
+- Evitar inscripciones duplicadas y rechazar actividades completas.
+- Actualizar la disponibilidad y la lista de participantes después de una
+  inscripción.
+- Explorar y probar la API desde la documentación interactiva de FastAPI.
 
-## Getting Started
+## Estructura del proyecto
 
-1. Install the dependencies:
+Ejecuta los comandos de esta guía desde la carpeta raíz del repositorio:
 
-   ```
-   pip install fastapi uvicorn
-   ```
+```text
+.
+├── requirements.txt       # Dependencias de la aplicación y las pruebas
+├── pytest.ini             # Configuración de pytest
+├── tests/
+│   └── test_app.py        # Pruebas automatizadas de la API y recursos web
+└── src/
+    ├── app.py             # Aplicación FastAPI, datos y endpoints
+    ├── README.md          # Esta guía
+    └── static/
+        ├── index.html     # Página principal
+        ├── app.js         # Consulta de actividades e inscripción
+        └── styles.css     # Estilos de la interfaz
+```
 
-2. Run the application:
+## Requisitos
 
-   ```
-   python app.py
-   ```
+- Python instalado y disponible desde PowerShell como `py` o `python`.
+- PowerShell.
 
-3. Open your browser and go to:
-   - API documentation: http://localhost:8000/docs
-   - Alternative documentation: http://localhost:8000/redoc
+## Instalación y ejecución en PowerShell
 
-## API Endpoints
+Abre PowerShell en la carpeta raíz del repositorio y ejecuta:
 
-| Method | Endpoint                                                          | Description                                                         |
-| ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
-| GET    | `/activities`                                                     | Get all activities with their details and current participant count |
-| POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m uvicorn src.app:app --reload
+```
 
-## Data Model
+Si PowerShell impide activar el entorno virtual, permite scripts solo para la
+sesión actual y vuelve a activarlo:
 
-The application uses a simple data model with meaningful identifiers:
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
 
-1. **Activities** - Uses activity name as identifier:
+Con el servidor en marcha, visita:
 
-   - Description
-   - Schedule
-   - Maximum number of participants allowed
-   - List of student emails who are signed up
+- Aplicación web: <http://localhost:8000/>
+- Documentación interactiva de la API: <http://localhost:8000/docs>
+- Documentación alternativa: <http://localhost:8000/redoc>
 
-2. **Students** - Uses email as identifier:
-   - Name
-   - Grade level
+Detén el servidor con `Ctrl+C`.
 
-All data is stored in memory, which means data will be reset when the server restarts.
+## API
+
+| Método | Ruta | Descripción |
+| --- | --- | --- |
+| `GET` | `/` | Redirige a la página web. |
+| `GET` | `/activities` | Devuelve las actividades, sus detalles y correos inscritos. |
+| `POST` | `/activities/{activity_name}/signup?email={email}` | Inscribe al alumno y devuelve las plazas restantes. |
+
+El endpoint de inscripción devuelve un error `404` si la actividad no existe y
+un error `400` si ya está completa o el correo ya está inscrito. El parámetro
+`email` es obligatorio.
+
+### Consultar actividades desde PowerShell
+
+```powershell
+$actividades = Invoke-RestMethod -Uri "http://localhost:8000/activities"
+$actividades | ConvertTo-Json -Depth 5
+```
+
+### Inscribir un alumno desde PowerShell
+
+Codifica los espacios del nombre de la actividad y los caracteres especiales
+del correo en la URL. Por ejemplo:
+
+```powershell
+Invoke-RestMethod `
+  -Method Post `
+  -Uri "http://localhost:8000/activities/Chess%20Club/signup?email=alumno%40ejemplo.com"
+```
+
+La respuesta incluye un mensaje de confirmación y `spots_left`, que indica los
+asientos disponibles después de la inscripción.
+
+## Ejecutar las pruebas
+
+Con las dependencias instaladas, ejecuta desde la raíz del repositorio:
+
+```powershell
+python -m pytest -q
+```
+
+Las pruebas cubren la redirección de inicio, la entrega de la página y el
+JavaScript, la consulta de actividades, las inscripciones exitosas, los
+duplicados, las actividades completas o inexistentes y la ausencia del correo.
+
+## Almacenamiento de datos
+
+Las actividades y los participantes se almacenan actualmente en memoria en
+`src/app.py`; no se usa una base de datos. Por eso, las nuevas inscripciones se
+pierden al reiniciar el servidor y los datos vuelven a los valores iniciales
+definidos en el código.
+
+## Contacto y reporte de problemas
+
+Si encuentras un error, un problema al ejecutar la aplicación o una falla en
+las pruebas, escribe a [leonardo.sanchez@live.com.mx](mailto:leonardo.sanchez@live.com.mx)
+para que se pueda revisar. Incluye, si es posible, los pasos para reproducir el
+problema, el mensaje de error y los cambios relacionados.

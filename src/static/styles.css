@@ -6,22 +6,22 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
   line-height: 1.6;
-  color: #333;
+  color: #20352a;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
-  background-color: #f5f5f5;
+  padding: 24px;
+  background-color: #f1f7f2;
 }
 
 header {
   text-align: center;
-  padding: 20px 0;
-  margin-bottom: 30px;
-  background-color: #1a237e;
+  padding: 28px 20px;
+  margin-bottom: 28px;
+  background: linear-gradient(135deg, #14532d, #21804b);
   color: white;
-  border-radius: 5px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(20, 83, 45, 0.18);
 }
 
 header h1 {
@@ -29,49 +29,71 @@ header h1 {
 }
 
 main {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 30px;
-  justify-content: center;
-}
-
-@media (min-width: 768px) {
-  main {
-    grid-template-columns: 2fr 1fr;
-  }
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 1fr);
+  gap: 24px;
+  align-items: start;
 }
 
 section {
   background-color: white;
   padding: 20px;
-  border-radius: 5px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 500px;
+  border: 1px solid #dce9df;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(32, 75, 47, 0.08);
 }
 
 section h3 {
   margin-bottom: 20px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #ddd;
-  color: #1a237e;
+  border-bottom: 1px solid #dce9df;
+  color: #14532d;
 }
 
 .activity-card {
   margin-bottom: 15px;
   padding: 15px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  background-color: #f9f9f9;
+  border: 1px solid #d8e8dc;
+  border-left: 4px solid #38a169;
+  border-radius: 9px;
+  background-color: #f8fcf8;
 }
 
 .activity-card h4 {
   margin-bottom: 10px;
-  color: #0066cc;
+  color: #17683a;
 }
 
 .activity-card p {
   margin-bottom: 8px;
+}
+
+.activity-card strong {
+  color: #28583a;
+}
+
+.participants-heading {
+  margin-top: 14px;
+  color: #14532d;
+}
+
+.participant-list {
+  margin-top: 6px;
+  padding: 10px 12px 10px 32px;
+  border-radius: 6px;
+  background-color: #edf7ef;
+  overflow-wrap: anywhere;
+}
+
+.participant-list li {
+  padding: 2px 0;
+}
+
+.participant-list .empty-participants {
+  color: #627568;
+  font-style: italic;
+  list-style: none;
+  margin-left: -20px;
 }
 
 .form-group {
@@ -88,24 +110,30 @@ section h3 {
 .form-group select {
   width: 100%;
   padding: 10px;
-  border: 1px solid #ddd;
+  border: 1px solid #bfd3c4;
   border-radius: 4px;
   font-size: 16px;
 }
 
+.form-group input:focus,
+.form-group select:focus {
+  outline: 3px solid rgba(56, 161, 105, 0.2);
+  border-color: #25834a;
+}
+
 button {
-  background-color: #1a237e;
+  background-color: #17683a;
   color: white;
   border: none;
   padding: 10px 15px;
   font-size: 16px;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
   transition: background-color 0.2s;
 }
 
 button:hover {
-  background-color: #3949ab;
+  background-color: #10532d;
 }
 
 .message {
@@ -115,9 +143,9 @@ button:hover {
 }
 
 .success {
-  background-color: #e8f5e9;
-  color: #2e7d32;
-  border: 1px solid #a5d6a7;
+  background-color: #e8f5eb;
+  color: #205b32;
+  border: 1px solid #a8d5b3;
 }
 
 .error {
@@ -127,9 +155,9 @@ button:hover {
 }
 
 .info {
-  background-color: #d1ecf1;
-  color: #0c5460;
-  border: 1px solid #bee5eb;
+  background-color: #edf7ef;
+  color: #28583a;
+  border: 1px solid #d0e5d5;
 }
 
 .hidden {
@@ -140,5 +168,15 @@ footer {
   text-align: center;
   margin-top: 30px;
   padding: 20px;
-  color: #666;
+  color: #627568;
+}
+
+@media (max-width: 760px) {
+  body {
+    padding: 16px;
+  }
+
+  main {
+    grid-template-columns: 1fr;
+  }
 }
