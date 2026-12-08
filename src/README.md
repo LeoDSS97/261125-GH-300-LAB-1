@@ -1,4 +1,4 @@
-# Mergington High School — actividades extracurriculares
+# Mergington High School — actividades extracurriculares Version 2026
 
 Aplicación web sencilla para consultar las actividades extracurriculares de
 Mergington High School y registrar alumnos. El backend usa **FastAPI** y la
